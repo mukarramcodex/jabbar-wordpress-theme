@@ -2,7 +2,7 @@
 /**
  * Search results template.
  *
- * @package Jabbar_Theme
+ * @package Jabber_Theme
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -11,35 +11,34 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 ?>
-<div class="container page-wrap">
-	<header class="archive-header">
+<div class="container simple-page">
+	<header class="section-head">
 		<h1>
 			<?php
 			printf(
 				/* translators: %s: search query */
-				esc_html__( 'نتائج البحث عن: %s', 'jabbar-theme' ),
+				esc_html__( 'نتائج البحث عن: %s', 'jabber-theme' ),
 				'<span>' . esc_html( get_search_query() ) . '</span>'
 			);
 			?>
 		</h1>
 	</header>
-
 	<?php if ( have_posts() ) : ?>
-		<div class="post-grid">
+		<div class="simple-post-grid">
 			<?php
 			while ( have_posts() ) :
 				the_post();
-				if ( 'service' === get_post_type() ) {
-					get_template_part( 'template-parts/cards/service-card' );
-				} else {
-					get_template_part( 'template-parts/cards/blog-card' );
-				}
-			endwhile;
-			?>
+				?>
+				<article <?php post_class( 'simple-post-card' ); ?>>
+					<h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
+					<p><?php echo esc_html( jabber_excerpt( get_the_excerpt(), 20 ) ); ?></p>
+				</article>
+			<?php endwhile; ?>
 		</div>
-		<?php get_template_part( 'template-parts/components/pagination' ); ?>
+		<?php the_posts_pagination(); ?>
 	<?php else : ?>
-		<?php get_template_part( 'template-parts/components/no-results' ); ?>
+		<p><?php esc_html_e( 'لا توجد نتائج مطابقة.', 'jabber-theme' ); ?></p>
+		<?php get_search_form(); ?>
 	<?php endif; ?>
 </div>
 <?php

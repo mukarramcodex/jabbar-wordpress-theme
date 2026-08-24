@@ -1,8 +1,9 @@
 <?php
 /**
- * Header template: doctype through <header>, including the mobile sticky action bar.
+ * Header: doctype through <main> open tag, plus the emergency top bar,
+ * sticky header, and the off-canvas mobile nav panel.
  *
- * @package Jabbar_Theme
+ * @package Jabber_Theme
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -13,99 +14,96 @@ if ( ! defined( 'ABSPATH' ) ) {
 <html <?php language_attributes(); ?>>
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>" />
-	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<meta name="theme-color" content="<?php echo esc_attr( jabbar_opt( 'jabbar_color_primary', '#0B2D4D' ) ); ?>" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+	<meta name="theme-color" content="<?php echo esc_attr( jabber_opt( 'jabber_color_primary', '#0E1B2C' ) ); ?>" />
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
-<a class="skip-link screen-reader-text" href="#main-content"><?php esc_html_e( 'الانتقال إلى المحتوى الرئيسي', 'jabbar-theme' ); ?></a>
+<a href="#main-content" class="skip-link"><?php esc_html_e( 'تخطَّ إلى المحتوى الرئيسي', 'jabber-theme' ); ?></a>
 
-<?php if ( jabbar_opt( 'jabbar_header_topbar', true ) ) : ?>
-<div class="topbar">
-	<div class="container topbar__inner">
-		<div class="topbar__info">
-			<?php if ( jabbar_opt( 'jabbar_hours' ) ) : ?>
-			<span class="topbar__item">
-				<?php echo jabbar_get_icon( 'clock' ); // phpcs:ignore WordPress.Security.EscapeOutput -- local trusted SVG file. ?>
-				<?php echo esc_html( jabbar_opt( 'jabbar_hours' ) ); ?>
-			</span>
-			<?php endif; ?>
-		</div>
-		<div class="topbar__contact">
-			<a href="<?php jabbar_tel_href(); ?>" class="topbar__link">
-				<?php echo jabbar_get_icon( 'phone' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-				<?php echo esc_html( jabbar_phone_display() ); ?>
-			</a>
-			<a href="<?php jabbar_whatsapp_href(); ?>" class="topbar__link topbar__link--whatsapp" target="_blank" rel="noopener noreferrer">
-				<?php echo jabbar_get_icon( 'whatsapp' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-				<?php esc_html_e( 'واتساب', 'jabbar-theme' ); ?>
-			</a>
-		</div>
+<?php if ( jabber_opt( 'jabber_show_topbar', true ) ) : ?>
+<div class="topbar" role="note" aria-label="<?php esc_attr_e( 'خدمة طوارئ كهربائية', 'jabber-theme' ); ?>">
+	<div class="container">
+		<?php jabber_icon( 'bolt' ); ?>
+		<span><?php echo esc_html( jabber_opt( 'jabber_topbar_text' ) ); ?> <strong><?php echo esc_html( jabber_opt( 'jabber_business_name', get_bloginfo( 'name' ) ) ); ?></strong> —</span>
+		<a href="<?php jabber_tel_href(); ?>" dir="ltr"><?php echo esc_html( jabber_phone_display() ); ?></a>
 	</div>
 </div>
 <?php endif; ?>
 
-<header id="masthead" class="site-header<?php echo jabbar_opt( 'jabbar_header_sticky', true ) ? ' site-header--sticky' : ''; ?>">
-	<div class="container site-header__inner">
-
-		<div class="site-branding">
+<header class="site-header" id="siteHeader">
+	<div class="container header-inner">
+		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="logo" aria-label="<?php echo esc_attr( jabber_opt( 'jabber_business_name', get_bloginfo( 'name' ) ) . ' - ' . __( 'الصفحة الرئيسية', 'jabber-theme' ) ); ?>">
 			<?php if ( has_custom_logo() ) : ?>
 				<?php the_custom_logo(); ?>
 			<?php else : ?>
-				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-branding__text-logo">
-					<?php echo esc_html( jabbar_opt( 'jabbar_business_name', get_bloginfo( 'name' ) ) ); ?>
-				</a>
+				<span class="logo-mark"><?php jabber_icon( 'bolt' ); ?></span>
+				<span><?php echo esc_html( jabber_opt( 'jabber_business_name', get_bloginfo( 'name' ) ) ); ?><small><?php echo esc_html( jabber_opt( 'jabber_business_tagline' ) ); ?></small></span>
 			<?php endif; ?>
-		</div>
+		</a>
 
-		<nav id="primary-navigation" class="primary-nav" aria-label="<?php esc_attr_e( 'القائمة الرئيسية', 'jabbar-theme' ); ?>">
+		<nav class="main-nav" aria-label="<?php esc_attr_e( 'التنقل الرئيسي', 'jabber-theme' ); ?>">
 			<?php
-			wp_nav_menu(
-				array(
-					'theme_location' => 'primary',
-					'container'      => false,
-					'menu_class'     => 'primary-nav__list',
-					'fallback_cb'    => 'jabbar_default_primary_menu',
-				)
-			);
+			if ( has_nav_menu( 'primary' ) ) {
+				wp_nav_menu(
+					array(
+						'theme_location' => 'primary',
+						'container'      => false,
+						'items_wrap'     => '<ul class="main-nav-list">%3$s</ul>',
+						'link_before'    => '<span class="nav-link">',
+						'link_after'     => '</span>',
+					)
+				);
+			} else {
+				jabber_default_anchor_menu();
+			}
 			?>
 		</nav>
 
-		<div class="site-header__actions">
-			<a href="<?php jabbar_tel_href(); ?>" class="btn btn--primary btn--sm site-header__cta">
-				<?php echo jabbar_get_icon( 'phone' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-				<?php echo esc_html( jabbar_opt( 'jabbar_header_cta_text', __( 'اتصل الآن', 'jabbar-theme' ) ) ); ?>
+		<div class="header-actions">
+			<a href="<?php jabber_tel_href(); ?>" class="phone-pill">
+				<?php jabber_icon( 'phone' ); ?>
+				<span class="pill-text" dir="ltr"><?php echo esc_html( jabber_phone_display() ); ?></span>
 			</a>
-
-			<button type="button" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-navigation">
-				<span class="screen-reader-text"><?php esc_html_e( 'فتح القائمة', 'jabbar-theme' ); ?></span>
-				<span class="mobile-menu-toggle__bar"></span>
-				<span class="mobile-menu-toggle__bar"></span>
-				<span class="mobile-menu-toggle__bar"></span>
+			<button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="<?php esc_attr_e( 'فتح قائمة التنقل', 'jabber-theme' ); ?>">
+				<?php jabber_icon( 'menu' ); ?>
 			</button>
-		</div>
-	</div>
-
-	<div id="mobile-navigation" class="mobile-nav" hidden>
-		<nav aria-label="<?php esc_attr_e( 'قائمة الجوال', 'jabbar-theme' ); ?>">
-			<?php
-			wp_nav_menu(
-				array(
-					'theme_location' => 'mobile',
-					'container'      => false,
-					'menu_class'     => 'mobile-nav__list',
-					'fallback_cb'    => 'jabbar_default_primary_menu',
-				)
-			);
-			?>
-		</nav>
-		<div class="mobile-nav__actions">
-			<a href="<?php jabbar_tel_href(); ?>" class="btn btn--primary btn--block"><?php esc_html_e( 'اتصل الآن', 'jabbar-theme' ); ?></a>
-			<a href="<?php jabbar_whatsapp_href(); ?>" class="btn btn--whatsapp btn--block" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'تواصل عبر واتساب', 'jabbar-theme' ); ?></a>
 		</div>
 	</div>
 </header>
 
-<main id="main-content" class="site-main">
+<div class="mobile-nav-backdrop" id="mobileBackdrop"></div>
+<nav class="mobile-nav" id="mobileNav" aria-label="<?php esc_attr_e( 'قائمة التنقل للجوال', 'jabber-theme' ); ?>">
+	<div class="mobile-nav-head">
+		<span class="logo">
+			<span class="logo-mark"><?php jabber_icon( 'bolt' ); ?></span>
+			<?php echo esc_html( jabber_opt( 'jabber_business_name', get_bloginfo( 'name' ) ) ); ?>
+		</span>
+		<button class="modal-close" id="navClose" aria-label="<?php esc_attr_e( 'إغلاق القائمة', 'jabber-theme' ); ?>">
+			<?php jabber_icon( 'close' ); ?>
+		</button>
+	</div>
+	<?php
+	if ( has_nav_menu( 'primary' ) ) {
+		wp_nav_menu(
+			array(
+				'theme_location' => 'primary',
+				'container'      => false,
+				'items_wrap'     => '<ul>%3$s</ul>',
+				'link_before'    => '<span class="nav-link">',
+				'link_after'     => '</span>',
+			)
+		);
+	} else {
+		jabber_default_anchor_menu();
+	}
+	?>
+	<a href="<?php jabber_tel_href(); ?>" class="btn btn-primary btn-block">
+		<?php jabber_icon( 'phone' ); ?>
+		<?php echo esc_html( jabber_opt( 'jabber_hero_cta_primary', __( 'اتصل الآن', 'jabber-theme' ) ) ); ?>
+	</a>
+</nav>
+
+<main id="main-content">

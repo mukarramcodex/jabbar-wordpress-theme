@@ -1,8 +1,8 @@
 <?php
 /**
- * Core theme setup: supports, menus, image sizes, widget areas.
+ * Core theme setup.
  *
- * @package Jabbar_Theme
+ * @package Jabber_Theme
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -12,11 +12,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Register theme supports and navigation menus.
  */
-function jabbar_theme_setup() {
-	// Translation ready.
-	load_theme_textdomain( 'jabbar-theme', JABBAR_THEME_DIR . '/languages' );
+function jabber_theme_setup() {
+	load_theme_textdomain( 'jabber-theme', JABBER_THEME_DIR . '/languages' );
 
-	// Core supports.
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'automatic-feed-links' );
@@ -28,103 +26,59 @@ function jabbar_theme_setup() {
 	add_theme_support( 'editor-styles' );
 	add_editor_style( 'assets/css/editor-style.css' );
 
-	// Custom logo (sticky/mobile logo handled separately in Customizer).
 	add_theme_support(
 		'custom-logo',
 		array(
-			'height'      => 60,
-			'width'       => 200,
+			'height'      => 48,
+			'width'       => 180,
 			'flex-height' => true,
 			'flex-width'  => true,
 		)
 	);
 
-	// Site icon (favicon) is core since WP 4.3 — no extra support call needed.
+	add_image_size( 'jabber-hero', 1000, 800, true );
+	add_image_size( 'jabber-square', 900, 990, true );
+	add_image_size( 'jabber-card', 640, 480, true );
 
-	// Image sizes.
-	add_image_size( 'jabbar-hero', 1600, 900, true );
-	add_image_size( 'jabbar-card', 640, 480, true );
-	add_image_size( 'jabbar-service-thumb', 480, 360, true );
-
-	// Navigation menus.
 	register_nav_menus(
 		array(
-			'primary' => __( 'القائمة الرئيسية', 'jabbar-theme' ),
-			'mobile'  => __( 'قائمة الجوال', 'jabbar-theme' ),
-			'footer'  => __( 'قائمة الفوتر', 'jabbar-theme' ),
+			'primary' => __( 'القائمة الرئيسية (روابط تنقل داخل الصفحة)', 'jabber-theme' ),
+			'footer'  => __( 'قائمة الفوتر', 'jabber-theme' ),
 		)
 	);
 }
-add_action( 'after_setup_theme', 'jabbar_theme_setup' );
+add_action( 'after_setup_theme', 'jabber_theme_setup' );
 
 /**
- * Register widget areas (footer columns).
- */
-function jabbar_widgets_init() {
-	$footer_columns = 3;
-	for ( $i = 1; $i <= $footer_columns; $i++ ) {
-		register_sidebar(
-			array(
-				'name'          => sprintf(
-					/* translators: %d: footer column number. */
-					__( 'الفوتر - عمود %d', 'jabbar-theme' ),
-					$i
-				),
-				'id'            => 'footer-' . $i,
-				'before_widget' => '<div id="%1$s" class="footer-widget %2$s">',
-				'after_widget'  => '</div>',
-				'before_title'  => '<h3 class="footer-widget__title">',
-				'after_title'   => '</h3>',
-			)
-		);
-	}
-
-	register_sidebar(
-		array(
-			'name'          => __( 'الشريط الجانبي - المدونة', 'jabbar-theme' ),
-			'id'            => 'blog-sidebar',
-			'before_widget' => '<div id="%1$s" class="widget %2$s">',
-			'after_widget'  => '</div>',
-			'before_title'  => '<h3 class="widget__title">',
-			'after_title'   => '</h3>',
-		)
-	);
-}
-add_action( 'widgets_init', 'jabbar_widgets_init' );
-
-/**
- * Set the RTL/lang html attributes safely (Arabic is default, but respect WP locale).
+ * RTL html attribute.
  *
  * @param string $output Existing language_attributes output.
  * @return string
  */
-function jabbar_language_attributes( $output ) {
+function jabber_language_attributes( $output ) {
 	if ( is_rtl() && false === strpos( $output, 'dir=' ) ) {
 		$output .= ' dir="rtl"';
 	}
 	return $output;
 }
-add_filter( 'language_attributes', 'jabbar_language_attributes' );
+add_filter( 'language_attributes', 'jabber_language_attributes' );
 
 /**
- * Fallback menu if no menu has been assigned yet, so the header never breaks
- * before the business owner sets up navigation in the dashboard.
+ * Fallback one-page anchor menu, used only if the admin hasn't assigned a
+ * menu yet — keeps the header functional out of the box.
  */
-function jabbar_default_primary_menu() {
-	echo '<ul class="primary-nav__list">';
-	echo '<li><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'الرئيسية', 'jabbar-theme' ) . '</a></li>';
-
-	$terms = get_terms( array( 'taxonomy' => 'service_category', 'hide_empty' => false ) );
-	if ( ! is_wp_error( $terms ) ) {
-		foreach ( $terms as $term ) {
-			echo '<li><a href="' . esc_url( get_term_link( $term ) ) . '">' . esc_html( $term->name ) . '</a></li>';
-		}
+function jabber_default_anchor_menu() {
+	$items = array(
+		'#home'       => __( 'الرئيسية', 'jabber-theme' ),
+		'#services'   => __( 'الخدمات', 'jabber-theme' ),
+		'#why-us'     => __( 'لماذا نحن', 'jabber-theme' ),
+		'#emergency'  => __( 'طوارئ كهربائية', 'jabber-theme' ),
+		'#process'    => __( 'آلية العمل', 'jabber-theme' ),
+		'#contact'    => __( 'تواصل معنا', 'jabber-theme' ),
+	);
+	echo '<ul class="main-nav-list">';
+	foreach ( $items as $href => $label ) {
+		echo '<li><a href="' . esc_url( $href ) . '" class="nav-link">' . esc_html( $label ) . '</a></li>';
 	}
 	echo '</ul>';
 }
-
-/**
- * Custom excerpt length + "more" string.
- */
-add_filter( 'excerpt_length', function( $length ) { return 25; }, 999 );
-add_filter( 'excerpt_more', function( $more ) { return '…'; } );

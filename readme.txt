@@ -1,87 +1,81 @@
-=== Jabbar Saback Kahrabai ===
+=== Jabber WordPress Theme ===
 
-A production-ready, RTL-first WordPress theme built specifically for
-جبار سباك كهربائي — an electrical & plumbing home-services business in
-Saudi Arabia.
+A one-page, RTL-first WordPress theme for جبار سباك كهربائي, built directly
+from the client-supplied home page design. The homepage layout is fixed on
+purpose (per the client's request) — everything else is editable from the
+WordPress Customizer.
 
 == Requirements ==
 
 * WordPress 6.0+
 * PHP 7.4+
 * Recommended: an SEO plugin (Yoast SEO, Rank Math, AIOSEO, or SEOPress) —
-  the theme's own lightweight meta/schema output automatically stands down
-  if one of these is active, so there is no conflict either way.
+  the theme's own lightweight meta/schema output stands down automatically
+  if one of these is active.
 
 == Installation ==
 
-1. Zip the theme folder if it isn't already, then go to
+1. Zip the "Jabber-wordpress-theme" folder if it isn't already, then go to
    Appearance → Themes → Add New → Upload Theme in wp-admin, and upload it.
-2. Activate the theme. On first activation the 6 core service categories
-   (الكهرباء، السباكة، كشف التسربات، صيانة المنازل، الطوارئ، تركيب وإصلاح)
-   are automatically created under Services → Categories.
-3. Go to Appearance → Customize → "إعدادات القالب - جبار سباك كهربائي" and fill in:
-   - معلومات النشاط التجاري: phone, WhatsApp number, email, address, hours
-   - الألوان / الخطوط: only if you want to deviate from the brand defaults
-   - الهيدر / الفوتر: toggle the top bar, sticky header, mobile action bar
-   - الرئيسية: hero heading/subheading/image, section on/off toggles
-4. Under Appearance → Menus, create and assign menus to "القائمة الرئيسية",
-   "قائمة الجوال", and "قائمة الفوتر". If you skip this, the header falls
-   back to an auto-generated menu built from your service categories, so
-   the site is never broken.
-5. Add content:
-   - Services (dashboard menu "الخدمات"): one post per individual service,
-     assign it to a service category, fill in the "تفاصيل الخدمة" box
-     (short description, color group, emergency flag).
-   - Testimonials ("آراء العملاء"): only real customer reviews. The
-     homepage testimonials/reviews section stays hidden until at least one exists.
-   - FAQs ("الأسئلة الشائعة"): question = title, answer = content editor.
-     Powers both the homepage FAQ/questions preview and the dedicated FAQ
-     page template, plus FAQPage schema.
-   - Our Work ("أعمالنا"): add a featured image (and optional caption) per
-     entry. The homepage gallery section stays hidden until at least one
-     project has a featured image set.
-6. Homepage sections, in order: Hero, About (من نحن), Services (تصنيفات
-   الخدمات), Features (مميزاتنا), How We Work (كيف نعمل — 4 editable steps),
-   Our Work Gallery, Emergency banner, Reviews (آراء العملاء), Questions
-   (الأسئلة الشائعة), Book Now (احجز الآن — booking form with service +
-   preferred date), and a closing CTA. Every one of these can be
-   individually shown/hidden from Appearance → Customize → الرئيسية -
-   إظهار/إخفاء الأقسام, and the About/Process/Booking text is editable in
-   their own Customizer sections.
-7. Create the following Pages and assign their templates from the Page
-   Attributes box:
-   - "اتصل بنا" → Template: "صفحة اتصل بنا"
-   - "الأسئلة الشائعة" → Template: "صفحة الأسئلة الشائعة"
-   - "من نحن", "سياسة الخصوصية", "الشروط والأحكام" → Default template
-8. Set Settings → Reading → homepage to a static page is NOT required —
-   front-page.php is used automatically as the homepage template.
-9. Upload a logo under Appearance → Customize → الهوية.
+2. Activate the theme. On first activation, the 8 services from the
+   original design are automatically added under Services in the dashboard
+   menu, so the homepage isn't empty.
+3. Go to Appearance → Customize → "إعدادات القالب - جبار سباك كهربائي" and
+   review every section listed below — all default text mirrors the
+   original design, so you only need to change what's different for your
+   business:
+   - معلومات النشاط التجاري: business name, phone (for calls), phone as
+     displayed, WhatsApp number, email, service area, hours
+   - الألوان / الخطوط: only if you want a different palette than the
+     supplied cream/navy/gold design
+   - الشريط العلوي والهيدر: emergency top bar text and visibility
+   - الرئيسية - [Hero / شريط أبرز المزايا / قسم الخدمات / لماذا نحن /
+     من نخدم / قسم الطوارئ / آلية العمل / شريط CTA / قسم التواصل]: every
+     heading, paragraph, and list item shown on the homepage
+   - الأزرار العائمة: toggle the floating WhatsApp/Call buttons and edit
+     the default WhatsApp message
+4. Add/edit services under the "الخدمات" dashboard menu — each service is a
+   card in the homepage Services grid, with a title, short description
+   (Excerpt field), and an icon chosen from a dropdown. Drag to reorder in
+   the post list, or set the "Order" field under Page Attributes.
+5. Assign a menu under Appearance → Menus to the "القائمة الرئيسية" location
+   using the in-page anchors already on the homepage (#home, #services,
+   #why-us, #emergency, #process, #contact) if you want to customize the nav
+   links/order; otherwise the header falls back to the original anchor menu
+   automatically, so the site is never broken.
+6. Upload a logo under Appearance → Customize → الهوية.
+
+== WhatsApp-first inquiries ==
+
+Both forms on the site — the main "اطلب خدمة كهربائية" form in the Contact
+section and the popup request-service modal (opened from the hero and CTA
+band buttons) — do NOT send email or store submissions anywhere. On submit,
+after passing the same validation as the original design, the browser opens
+WhatsApp (web or app) with a prefilled message built from the name, phone,
+selected service, and details the visitor typed in. Nothing is stored on
+the server. Set your WhatsApp number once under معلومات النشاط التجاري and
+every form/button on the site uses it automatically:
+* The floating WhatsApp button (bottom-left, always visible)
+* The "واتساب" quick-contact link in the Contact section
+* The main request form
+* The modal request form
 
 == Notes on this build ==
 
-* No city/region has been hardcoded anywhere (titles, schema, URLs) per
-  the project brief, since the exact Saudi service area wasn't provided.
-  Once known, add it to: the LocalBusiness schema (inc/schema.php), page
-  titles, and service category descriptions for local SEO.
-* No fake reviews, statistics, or claims are included. The testimonials
-  and FAQ sections render only real, admin-entered content.
+* The homepage layout/markup intentionally matches the supplied design
+  exactly — sections were made Customizer-editable without restructuring
+  or reflowing anything.
+* No fake reviews or invented statistics are included anywhere.
 * A dedicated SEO plugin remains fully supported and takes priority over
   the theme's built-in (and intentionally minimal) meta/schema output.
 
 == Credits ==
 
-* Font: Cairo (Google Fonts, SIL Open Font License)
-* All icons are original inline SVGs shipped with the theme
-  (assets/images/icons/), no external icon library dependency.
+* Fonts: Almarai and Tajawal (Google Fonts, SIL Open Font License)
+* All icons are original inline SVGs (inc/icons.php), ported directly from
+  the supplied design, no external icon library dependency.
 
 == Changelog ==
 
-= 1.1.0 =
-* Added About, How We Work (process steps), Our Work Gallery, and Book Now
-  homepage sections, all Customizer-editable and independently toggleable.
-* Added "project" CPT to power the gallery.
-* Opened up homepage vertical spacing and hero height so the layout reads
-  as a full, substantial homepage rather than a compressed single-screen view.
-
 = 1.0.0 =
-* Initial release.
+* Initial release, rebuilt from the client-supplied one-page HTML design.

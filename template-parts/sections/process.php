@@ -1,32 +1,46 @@
 <?php
 /**
- * "How We Work" process section — 4 fixed, fully editable steps.
+ * Process section — 4 numbered steps.
  *
- * @package Jabbar_Theme
+ * @package Jabbar_Electrician
  */
-
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
-}
-
-$icons = array( 1 => 'phone', 2 => 'search', 3 => 'tools', 4 => 'siren' );
+$jabbar_process_steps = array(
+	array(
+		'num'   => '01',
+		'title' => __( 'اتصل بنا', 'jabbar-electrician' ),
+		'text'  => __( 'تواصل معنا هاتفيًا أو عبر نموذج طلب الخدمة على الموقع.', 'jabbar-electrician' ),
+	),
+	array(
+		'num'   => '02',
+		'title' => __( 'اشرح المشكلة', 'jabbar-electrician' ),
+		'text'  => __( 'أخبرنا بتفاصيل العطل أو نوع الخدمة الكهربائية المطلوبة.', 'jabbar-electrician' ),
+	),
+	array(
+		'num'   => '03',
+		'title' => __( 'تحديد الخدمة', 'jabbar-electrician' ),
+		'text'  => __( 'نحدد طبيعة العمل المطلوب بناءً على المعلومات المقدَّمة.', 'jabbar-electrician' ),
+	),
+	array(
+		'num'   => '04',
+		'title' => __( 'تنفيذ العمل', 'jabbar-electrician' ),
+		'text'  => __( 'ننفذ العمل الكهربائي المطلوب بدقة واحترافية.', 'jabbar-electrician' ),
+	),
+);
 ?>
-<section class="section process">
+<section class="process" id="process" aria-labelledby="process-heading">
 	<div class="container">
-		<div class="section-heading">
-			<h2><?php echo esc_html( jabbar_opt( 'jabbar_process_heading', __( 'كيف نعمل', 'jabbar-theme' ) ) ); ?></h2>
+		<div class="section-head center reveal">
+			<span class="eyebrow"><?php esc_html_e( 'آلية العمل', 'jabbar-electrician' ); ?></span>
+			<h2 id="process-heading"><?php esc_html_e( 'طلب الخدمة الكهربائية في أربع خطوات', 'jabbar-electrician' ); ?></h2>
 		</div>
-
-		<div class="process__grid">
-			<?php for ( $i = 1; $i <= 4; $i++ ) : ?>
+		<div class="process-grid">
+			<?php foreach ( $jabbar_process_steps as $step ) : ?>
 				<div class="process-step reveal">
-					<span class="process-step__number"><?php echo esc_html( $i ); ?></span>
-					<span class="process-step__icon"><?php echo jabbar_get_icon( $icons[ $i ] ); // phpcs:ignore WordPress.Security.EscapeOutput -- local trusted SVG file. ?></span>
-					<h3 class="process-step__title"><?php echo esc_html( jabbar_opt( "jabbar_process_step{$i}_title" ) ); ?></h3>
-					<p class="process-step__text"><?php echo esc_html( jabbar_opt( "jabbar_process_step{$i}_text" ) ); ?></p>
-					<?php if ( $i < 4 ) : ?><span class="process-step__connector" aria-hidden="true"></span><?php endif; ?>
+					<span class="num"><?php echo esc_html( $step['num'] ); ?></span>
+					<h4><?php echo esc_html( $step['title'] ); ?></h4>
+					<p><?php echo esc_html( $step['text'] ); ?></p>
 				</div>
-			<?php endfor; ?>
+			<?php endforeach; ?>
 		</div>
 	</div>
 </section>

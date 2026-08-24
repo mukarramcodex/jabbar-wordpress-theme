@@ -1,34 +1,24 @@
 <?php
 /**
- * Theme bootstrap file.
+ * Jabbar Electrician theme bootstrap.
  *
- * @package Jabber_Theme
+ * This file only defines the theme version constant and loads the
+ * modular files inside /inc/. Keep it thin — real logic lives in inc/.
+ *
+ * @package Jabbar_Electrician
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
-	exit; // No direct access.
+	exit; // Exit if accessed directly.
 }
 
-define( 'JABBER_THEME_VERSION', '1.0.0' );
-define( 'JABBER_THEME_DIR', get_template_directory() );
-define( 'JABBER_THEME_URI', get_template_directory_uri() );
+define( 'JABBAR_THEME_VERSION', '1.0.0' );
+define( 'JABBAR_THEME_DIR', get_template_directory() );
+define( 'JABBAR_THEME_URI', get_template_directory_uri() );
 
-$jabber_includes = array(
-	'inc/helpers.php',
-	'inc/icons.php',
-	'inc/setup.php',
-	'inc/enqueue.php',
-	'inc/customizer.php',
-	'inc/post-types.php',
-	'inc/seo.php',
-	'inc/schema.php',
-	'inc/accessibility.php',
-	'inc/security.php',
-);
-
-foreach ( $jabber_includes as $jabber_file ) {
-	$path = JABBER_THEME_DIR . '/' . $jabber_file;
-	if ( file_exists( $path ) ) {
-		require_once $path;
-	}
-}
+/** Default business info used across the theme (phone, name...). Overridable via Customizer. */
+require_once JABBAR_THEME_DIR . '/inc/theme-setup.php';
+require_once JABBAR_THEME_DIR . '/inc/enqueue.php';
+require_once JABBAR_THEME_DIR . '/inc/template-functions.php';
+require_once JABBAR_THEME_DIR . '/inc/customizer.php';
+require_once JABBAR_THEME_DIR . '/inc/helpers.php';

@@ -1,20 +1,20 @@
 /*
-Theme Name: Jabber WordPress Theme
-Theme URI: https://github.com/mukarramcodex/jabber-wordpress-theme
-Author: Jabbar Electrical & Plumbing
-Author URI: https://mukarramali.com
-Description: One-page, RTL-first WordPress theme for جبار سباك كهربائي, built directly from the client-supplied home page design. Every section is Customizer-editable, all inquiry forms submit to WhatsApp with a prefilled message, and a floating WhatsApp button is available site-wide.
-Version: 2.0.0
+Theme Name: Jabbar Electrician
+Theme URI: https://example.com/
+Author: Converted by Claude
+Author URI: https://example.com/
+Description: A classic WordPress theme converted from a static one-page HTML site for جبار سباك كهربائي (electrical services). RTL-ready, no page builder, no block/FSE theme. Preserves the original single-page design (hero, services, why-us, audience, emergency, process, contact) as a front page built from reusable template-parts.
+Version: 1.0.0
 Requires at least: 6.0
-Tested up to: 6.6
 Requires PHP: 7.4
+Tested up to: 6.6
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Text Domain: jabber-theme
-Tags: rtl-language-support, custom-colors, custom-logo, custom-menu, featured-images, translation-ready, theme-options, accessibility-ready, one-page
+Text Domain: jabbar-electrician
+Tags: one-column, custom-menu, custom-logo, rtl-language-support, translation-ready
 
-This is the required WordPress stylesheet header file. All visual styling
-lives in assets/css/style.css and is enqueued via inc/enqueue.php, so the
-Customizer (colors, typography, spacing) can override design tokens without
-touching this file.
+This is the required WordPress theme stylesheet header.
+All actual visual CSS lives in assets/css/style.css and is loaded via
+wp_enqueue_style() from inc/enqueue.php — do not add rules below this
+comment, it exists only so WordPress recognizes this as a valid theme.
 */

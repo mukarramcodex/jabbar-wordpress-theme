@@ -1,53 +1,25 @@
 <?php
 /**
- * Homepage template. Section order matches the client-supplied design
- * exactly: Hero -> Trust strip -> Services -> Why Us -> Audience ->
- * Emergency -> Process -> CTA band -> Contact/form. Each section is
- * Customizer-editable and independently toggleable (except Hero, which
- * always shows), so the layout itself never has to be touched.
+ * Front page — the converted index.html.
  *
- * @package Jabber_Theme
+ * The original site is a single scrolling page with anchor navigation
+ * (#home, #services, #why-us, #emergency, #process, #contact), so this
+ * template simply pulls in each section as its own template-part.
+ * Set this as your homepage under Settings → Reading → "A static page".
+ *
+ * @package Jabbar_Electrician
  */
 
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
-}
-
 get_header();
-?>
 
-<?php get_template_part( 'template-parts/home/hero' ); ?>
+get_template_part( 'template-parts/sections/hero' );
+get_template_part( 'template-parts/sections/trust-strip' );
+get_template_part( 'template-parts/sections/services' );
+get_template_part( 'template-parts/sections/why-us' );
+get_template_part( 'template-parts/sections/audience' );
+get_template_part( 'template-parts/sections/emergency' );
+get_template_part( 'template-parts/sections/process' );
+get_template_part( 'template-parts/sections/cta-band' );
+get_template_part( 'template-parts/sections/contact' );
 
-<?php if ( jabber_opt( 'jabber_show_trust', true ) ) : ?>
-	<?php get_template_part( 'template-parts/home/trust-strip' ); ?>
-<?php endif; ?>
-
-<?php if ( jabber_opt( 'jabber_show_services', true ) ) : ?>
-	<?php get_template_part( 'template-parts/home/services' ); ?>
-<?php endif; ?>
-
-<?php if ( jabber_opt( 'jabber_show_whyus', true ) ) : ?>
-	<?php get_template_part( 'template-parts/home/why-us' ); ?>
-<?php endif; ?>
-
-<?php if ( jabber_opt( 'jabber_show_audience', true ) ) : ?>
-	<?php get_template_part( 'template-parts/home/audience' ); ?>
-<?php endif; ?>
-
-<?php if ( jabber_opt( 'jabber_show_emergency', true ) ) : ?>
-	<?php get_template_part( 'template-parts/home/emergency' ); ?>
-<?php endif; ?>
-
-<?php if ( jabber_opt( 'jabber_show_process', true ) ) : ?>
-	<?php get_template_part( 'template-parts/home/process' ); ?>
-<?php endif; ?>
-
-<?php if ( jabber_opt( 'jabber_show_ctaband', true ) ) : ?>
-	<?php get_template_part( 'template-parts/home/cta-band' ); ?>
-<?php endif; ?>
-
-<?php if ( jabber_opt( 'jabber_show_contact', true ) ) : ?>
-	<?php get_template_part( 'template-parts/home/contact' ); ?>
-<?php endif; ?>
-
-<?php get_footer(); ?>
+get_footer();

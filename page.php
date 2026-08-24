@@ -1,35 +1,37 @@
 <?php
 /**
- * Generic page template — used for any WordPress Page other than the
- * homepage (e.g. Privacy Policy). Keeps the same header/footer/branding.
+ * Default template for any WordPress Page that isn't the front page and
+ * doesn't have a dedicated custom template. Content is pulled from the
+ * block/classic editor via the_content(), styled to match the rest of
+ * the site (container width, heading styles, buttons, etc.).
  *
- * @package Jabber_Theme
+ * @package Jabbar_Electrician
  */
-
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
-}
 
 get_header();
 ?>
-<div class="container simple-page">
-	<?php
-	while ( have_posts() ) :
-		the_post();
-		?>
-		<article <?php post_class(); ?>>
-			<header class="section-head">
+
+<section class="generic-page" style="padding-block: 64px;">
+	<div class="container">
+		<?php
+		while ( have_posts() ) :
+			the_post();
+			?>
+			<header class="section-head reveal">
 				<h1><?php the_title(); ?></h1>
 			</header>
-			<?php if ( has_post_thumbnail() ) : ?>
-				<div class="simple-page__image"><?php the_post_thumbnail( 'jabber-hero', array( 'alt' => get_the_title(), 'loading' => 'lazy' ) ); ?></div>
-			<?php endif; ?>
-			<div class="simple-page__content">
+
+			<div class="page-content">
 				<?php the_content(); ?>
 			</div>
-			<?php if ( comments_open() || get_comments_number() ) : comments_template(); endif; ?>
-		</article>
-	<?php endwhile; ?>
-</div>
-<?php
-get_footer();
+
+			<?php
+			if ( comments_open() || get_comments_number() ) {
+				comments_template();
+			}
+		endwhile;
+		?>
+	</div>
+</section>
+
+<?php get_footer(); ?>

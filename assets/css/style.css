@@ -1,10 +1,4 @@
-/* =========================================================================
-   جبار سباك كهربائي — ported from the client-supplied design.
-   :root values below are DEFAULTS; inc/enqueue.php injects Customizer-driven
-   overrides after this file loads, so admin changes always win. The section
-   layout/markup this CSS targets is intentionally unchanged from the source.
-   ========================================================================= */
-
+/* ============================= RESET ============================= */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
@@ -16,6 +10,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; }
 
+/* ============================= VARIABLES ============================= */
 :root{
   --color-bg: #FAF9F5;
   --color-surface: #FFFFFF;
@@ -29,8 +24,6 @@ ul, ol { list-style: none; }
   --color-text: #191E26;
   --color-muted: #5B6472;
   --color-border: #E6E4DC;
-  --color-whatsapp: #25D366;
-  --color-whatsapp-dark: #1EBE57;
 
   --font-display: 'Almarai', 'Tajawal', sans-serif;
   --font-body: 'Tajawal', 'Almarai', sans-serif;
@@ -47,6 +40,7 @@ ul, ol { list-style: none; }
   --header-h: 76px;
 }
 
+/* ============================= BASE ============================= */
 html, body { background: var(--color-bg); }
 body{
   font-family: var(--font-body);
@@ -64,6 +58,7 @@ body{
 section { position: relative; }
 img, svg { max-width: 100%; }
 
+/* ============================= TYPOGRAPHY ============================= */
 h1, h2, h3, h4 { font-family: var(--font-display); color: var(--color-primary); line-height: 1.35; font-weight: 800; }
 h1{ font-size: clamp(2.1rem, 1.55rem + 2.5vw, 3.6rem); }
 h2{ font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.5rem); }
@@ -102,12 +97,15 @@ p{ color: var(--color-muted); }
 .btn-emergency{ background: var(--color-emergency); color: #fff; }
 .btn-emergency:hover{ background: var(--color-emergency-dark); transform: translateY(-2px); box-shadow: var(--shadow-md); }
 .btn-block{ width: 100%; justify-content: center; }
-.btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
+.btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
   outline: 3px solid var(--color-accent-dark); outline-offset: 3px;
 }
 
 /* ============================= TOP BAR ============================= */
-.topbar{ background: var(--color-emergency); color: #fff; }
+.topbar{
+  background: var(--color-emergency);
+  color: #fff;
+}
 .topbar .container{
   display: flex; align-items: center; justify-content: center; gap: 10px;
   padding-block: 9px; text-align: center; flex-wrap: wrap;
@@ -134,7 +132,6 @@ p{ color: var(--color-muted); }
   font-family: var(--font-display); font-weight: 800; font-size: 1.15rem;
   color: var(--color-primary);
 }
-.logo img { max-height: 44px; width: auto; }
 .logo .logo-mark{
   width: 42px; height: 42px; border-radius: var(--radius-sm);
   background: var(--color-primary); display: grid; place-items: center; flex-shrink: 0;
@@ -143,7 +140,7 @@ p{ color: var(--color-muted); }
 .logo span small{ display:block; font-family: var(--font-body); font-weight: 500; font-size: 0.72rem; color: var(--color-muted); }
 
 .main-nav{ display: flex; }
-.main-nav ul, .main-nav-list{ display: flex; align-items: center; gap: 30px; }
+.main-nav ul{ display: flex; align-items: center; gap: 30px; }
 .main-nav a{
   font-weight: 500; font-size: 0.98rem; color: var(--color-text);
   position: relative; padding-block: 6px;
@@ -177,8 +174,13 @@ p{ color: var(--color-muted); }
   color: #fff; overflow: hidden; position: relative;
   padding-block: 72px 90px;
 }
-.hero-circuit{ position: absolute; inset: 0; opacity: 0.35; pointer-events: none; }
-.hero-grid{ display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 50px; align-items: center; position: relative; z-index: 2; }
+.hero-circuit{
+  position: absolute; inset: 0; opacity: 0.35; pointer-events: none;
+}
+.hero-grid{
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 50px; align-items: center;
+  position: relative; z-index: 2;
+}
 .hero-badge{
   display: inline-flex; align-items: center; gap: 8px;
   background: rgba(246,183,12,0.14); border: 1px solid rgba(246,183,12,0.35);
@@ -188,7 +190,7 @@ p{ color: var(--color-muted); }
 .hero-badge svg{ width: 16px; height:16px; }
 .hero h1{ color: #fff; margin-bottom: 20px; }
 .hero h1 em{ font-style: normal; color: var(--color-accent); }
-.hero .lead{ color: rgba(255,255,255,0.78); font-size: 1.1rem; max-width: 540px; margin-bottom: 32px; }
+.hero p.lead{ color: rgba(255,255,255,0.78); font-size: 1.1rem; max-width: 540px; margin-bottom: 32px; }
 .hero-ctas{ display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 34px; }
 .hero-trust{ display: flex; flex-wrap: wrap; gap: 24px; }
 .hero-trust-item{ display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,0.85); font-size: 0.92rem; font-weight: 500; }
@@ -198,7 +200,6 @@ p{ color: var(--color-muted); }
 .hero-card{
   background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
   border-radius: var(--radius-lg); padding: 10px; backdrop-filter: blur(6px);
-  min-height: 260px;
 }
 .hero-card img{ border-radius: calc(var(--radius-lg) - 6px); width: 100%; aspect-ratio: 4/3.2; object-fit: cover; }
 .hero-float{
@@ -215,9 +216,11 @@ p{ color: var(--color-muted); }
 .hero-float strong{ display: block; font-family: var(--font-display); font-size: 0.98rem; }
 .hero-float span{ font-size: 0.82rem; color: var(--color-muted); }
 
-/* ============================= TRUST STRIP ============================= */
+/* ============================= WHY-US STRIP (trust indicators) ============================= */
 .trust-strip{ background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
-.trust-strip .container{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-block: 36px; }
+.trust-strip .container{
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-block: 36px;
+}
 .trust-strip-item{ display: flex; align-items: center; gap: 14px; }
 .trust-strip-item .icon-circle{
   width: 46px; height: 46px; border-radius: 50%; background: var(--color-primary-tint);
@@ -229,7 +232,9 @@ p{ color: var(--color-muted); }
 
 /* ============================= SERVICES ============================= */
 .services{ padding-block: 96px; background: var(--color-bg); }
-.services-grid{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.services-grid{
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;
+}
 .service-card{
   background: var(--color-surface); border: 1px solid var(--color-border);
   border-radius: var(--radius-md); padding: 30px 26px;
@@ -263,7 +268,7 @@ p{ color: var(--color-muted); }
 .why-item h4{ margin-bottom: 6px; }
 .why-item p{ font-size: 0.94rem; }
 
-/* ============================= AUDIENCE ============================= */
+/* ============================= AUDIENCE (Homes vs Shops) ============================= */
 .audience{ padding-block: 96px; background: var(--color-bg); }
 .audience-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
 .audience-card{
@@ -283,7 +288,10 @@ p{ color: var(--color-muted); }
 .audience-card li svg{ width: 18px; height: 18px; color: var(--color-accent); flex-shrink: 0; }
 
 /* ============================= EMERGENCY ============================= */
-.emergency{ padding-block: 90px; background: var(--color-emergency); color: #fff; text-align: center; position: relative; overflow: hidden; }
+.emergency{
+  padding-block: 90px; background: var(--color-emergency); color: #fff; text-align: center;
+  position: relative; overflow: hidden;
+}
 .emergency::before{
   content:''; position: absolute; inset:0; opacity: 0.08;
   background-image: radial-gradient(circle, #fff 1.5px, transparent 1.5px);
@@ -295,7 +303,10 @@ p{ color: var(--color-muted); }
   display: grid; place-items: center; margin-inline: auto; margin-bottom: 22px;
   animation: pulse-ring 2.2s ease-in-out infinite;
 }
-@keyframes pulse-ring{ 0%, 100%{ box-shadow: 0 0 0 0 rgba(255,255,255,0.25); } 50%{ box-shadow: 0 0 0 16px rgba(255,255,255,0); } }
+@keyframes pulse-ring{
+  0%, 100%{ box-shadow: 0 0 0 0 rgba(255,255,255,0.25); }
+  50%{ box-shadow: 0 0 0 16px rgba(255,255,255,0); }
+}
 .emergency .icon-badge svg{ width: 38px; height: 38px; color: #fff; }
 .emergency h2{ color: #fff; margin-bottom: 16px; }
 .emergency p{ color: rgba(255,255,255,0.85); margin-bottom: 30px; font-size: 1.05rem; }
@@ -320,9 +331,13 @@ p{ color: var(--color-muted); }
 .process-step h4{ margin-bottom: 8px; }
 .process-step p{ font-size: 0.92rem; }
 
-/* ============================= CTA BAND ============================= */
-.cta-band{ background: var(--color-primary); color: #fff; padding-block: 64px; }
-.cta-band .container{ display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+/* ============================= CTA ============================= */
+.cta-band{
+  background: var(--color-primary); color: #fff; padding-block: 64px;
+}
+.cta-band .container{
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+}
 .cta-band h2{ color: #fff; margin-bottom: 8px; }
 .cta-band p{ color: rgba(255,255,255,0.72); }
 .cta-band-actions{ display: flex; gap: 14px; flex-wrap: wrap; }
@@ -359,13 +374,15 @@ p{ color: var(--color-muted); }
   transition: border-color 0.2s ease;
   width: 100%;
 }
-.form-group input:focus, .form-group select:focus, .form-group textarea:focus{ border-color: var(--color-accent-dark); outline: none; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus{
+  border-color: var(--color-accent-dark); outline: none;
+}
 .form-group textarea{ resize: vertical; min-height: 100px; }
 .field-error{ font-size: 0.82rem; color: var(--color-emergency); min-height: 1em; }
 .form-note{ font-size: 0.82rem; color: var(--color-muted); margin-top: 14px; text-align: center; }
 .form-success{
-  display: none; align-items: center; gap: 12px; background: rgba(37,211,102,0.12);
-  border: 1px solid rgba(37,211,102,0.4); color: #1a7a3f; border-radius: var(--radius-sm);
+  display: none; align-items: center; gap: 12px; background: rgba(107,168,90,0.12);
+  border: 1px solid rgba(107,168,90,0.4); color: #2f6b3a; border-radius: var(--radius-sm);
   padding: 16px; margin-bottom: 18px; font-weight: 700; font-size: 0.92rem;
 }
 .form-success.show{ display: flex; }
@@ -395,22 +412,9 @@ p{ color: var(--color-muted); }
   animation: float-pulse 2.4s ease-in-out infinite;
 }
 .float-call svg{ width: 26px; height: 26px; color: #fff; }
-@keyframes float-pulse{ 0%, 100%{ box-shadow: 0 0 0 0 rgba(216,52,42,0.4), var(--shadow-lg); } 50%{ box-shadow: 0 0 0 12px rgba(216,52,42,0), var(--shadow-lg); } }
-
-/* ============================= FLOATING WHATSAPP (always visible) ============================= */
-.float-whatsapp{
-  position: fixed; bottom: 20px; left: 20px; z-index: 95;
-  width: 60px; height: 60px; border-radius: 50%; background: var(--color-whatsapp);
-  display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-lg);
-  animation: whatsapp-pulse 2.4s ease-in-out infinite;
-  transition: transform 0.2s ease, background 0.2s ease;
-}
-.float-whatsapp:hover{ background: var(--color-whatsapp-dark); transform: translateY(-3px) scale(1.04); }
-.float-whatsapp svg{ width: 28px; height: 28px; color: #fff; }
-@keyframes whatsapp-pulse{ 0%, 100%{ box-shadow: 0 0 0 0 rgba(37,211,102,0.4), var(--shadow-lg); } 50%{ box-shadow: 0 0 0 12px rgba(37,211,102,0), var(--shadow-lg); } }
-/* When both floats are visible (mobile), stack WhatsApp above the call button. */
-@media (max-width: 860px){
-  .float-whatsapp{ bottom: 90px; }
+@keyframes float-pulse{
+  0%, 100%{ box-shadow: 0 0 0 0 rgba(216,52,42,0.4), var(--shadow-lg); }
+  50%{ box-shadow: 0 0 0 12px rgba(216,52,42,0), var(--shadow-lg); }
 }
 
 /* ============================= BACK TO TOP ============================= */
@@ -447,7 +451,10 @@ p{ color: var(--color-muted); }
 .reveal.in-view{ opacity: 1; transform: translateY(0); }
 
 /* ============================= VISUALLY HIDDEN ============================= */
-.visually-hidden{ position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.visually-hidden{
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
 .skip-link{
   position: absolute; top: -50px; right: 12px; background: var(--color-accent); color: var(--color-primary);
   padding: 10px 18px; border-radius: var(--radius-sm); font-weight: 700; z-index: 300; transition: top 0.2s ease;
@@ -509,20 +516,38 @@ p{ color: var(--color-muted); }
 }
 .mobile-nav-backdrop.open{ opacity: 1; pointer-events: auto; }
 
-/* ============================= PRINT ============================= */
-@media print{
-  .topbar, .site-header, .float-call, .float-whatsapp, .back-to-top, .mobile-nav, .modal-overlay{ display: none !important; }
-}
+/* ============================= GENERIC WP CONTENT (page.php / single.php / archive.php / search.php) =============================
+   The original static site was a single scrolling page and had no styles
+   for a WordPress-editor-driven page, blog post, or archive listing.
+   These rules are new — added only so pages/posts created later in
+   WP Admin look consistent with the rest of the design; they reuse the
+   same design tokens (colors, radius, shadows, fonts) defined above. */
+.generic-page{ background: var(--color-bg); }
+.page-content{ max-width: 780px; color: var(--color-text); }
+.page-content > * + *{ margin-top: 18px; }
+.page-content h2{ margin-top: 34px; }
+.page-content h3{ margin-top: 26px; }
+.page-content a{ color: var(--color-accent-dark); text-decoration: underline; text-underline-offset: 3px; }
+.page-content img{ border-radius: var(--radius-md); }
+.page-content ul, .page-content ol{ list-style: revert; padding-inline-start: 22px; color: var(--color-muted); }
 
-/* ============================= SIMPLE INTERNAL PAGES ============================= */
-/* Used by page.php / single.php / archive.php / search.php / 404.php — any
-   content outside the one-page homepage, styled consistently with it. */
-.simple-page{ padding-block: 64px; }
-.simple-page__image img{ border-radius: var(--radius-lg); margin-block: 24px; aspect-ratio: 16/9; object-fit: cover; }
-.simple-page__content{ max-width: 780px; color: var(--color-text); }
-.simple-page__content p{ color: var(--color-text); }
-.simple-post-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 24px; }
-.simple-post-card{ background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 20px; }
-.simple-post-card img{ border-radius: var(--radius-sm); aspect-ratio: 4/3; object-fit: cover; margin-bottom: 12px; }
-@media (max-width: 860px){ .simple-post-grid{ grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 640px){ .simple-post-grid{ grid-template-columns: 1fr; } }
+.post-card{
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); padding: 26px; margin-bottom: 22px;
+}
+.post-card h2{ margin-bottom: 10px; }
+.post-card h2 a{ color: var(--color-primary); }
+.post-thumb{ margin-bottom: 18px; }
+.post-thumb img{ border-radius: var(--radius-md); aspect-ratio: 16/9; object-fit: cover; }
+.post-excerpt{ color: var(--color-muted); }
+
+.pagination{ display: flex; gap: 10px; justify-content: center; margin-top: 30px; }
+.pagination a, .pagination span{
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 40px; height: 40px; padding-inline: 10px;
+  border-radius: var(--radius-sm); border: 1px solid var(--color-border);
+  color: var(--color-primary); font-weight: 700;
+}
+.pagination .current{ background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+
+.comments-area{ max-width: 780px; margin-top: 50px; padding-top: 30px; border-top: 1px solid var(--color-border); }

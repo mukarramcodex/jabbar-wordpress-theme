@@ -1,25 +1,25 @@
 <?php
 /**
- * Branded 404 template.
+ * 404 error page.
  *
- * @package Jabber_Theme
+ * @package Jabbar_Electrician
  */
-
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
-}
 
 get_header();
 ?>
-<div class="container simple-page" style="text-align:center;">
-	<h1 style="font-size:4rem;color:var(--color-accent);"><?php esc_html_e( '404', 'jabber-theme' ); ?></h1>
-	<h2><?php esc_html_e( 'الصفحة غير موجودة', 'jabber-theme' ); ?></h2>
-	<p style="max-width:520px;margin-inline:auto;"><?php esc_html_e( 'يبدو أن الصفحة التي تبحث عنها غير متوفرة. جرّب البحث أدناه أو تواصل معنا مباشرة.', 'jabber-theme' ); ?></p>
-	<div style="max-width:420px;margin:24px auto;"><?php get_search_form(); ?></div>
-	<div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:20px;">
-		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="btn btn-dark"><?php esc_html_e( 'العودة للرئيسية', 'jabber-theme' ); ?></a>
-		<a href="<?php jabber_tel_href(); ?>" class="btn btn-primary"><?php jabber_icon( 'phone' ); ?><?php esc_html_e( 'اتصل الآن', 'jabber-theme' ); ?></a>
+
+<section class="emergency" aria-labelledby="error-heading" style="min-height: 50vh; display:flex; align-items:center;">
+	<div class="container emergency-inner">
+		<span class="icon-badge">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+		</span>
+		<h2 id="error-heading"><?php esc_html_e( '404 — الصفحة غير موجودة', 'jabbar-electrician' ); ?></h2>
+		<p><?php esc_html_e( 'الصفحة التي تبحث عنها غير متوفرة أو تم نقلها. يمكنك العودة إلى الصفحة الرئيسية أو التواصل معنا مباشرة.', 'jabbar-electrician' ); ?></p>
+		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="emergency-phone">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+			<?php esc_html_e( 'العودة إلى الرئيسية', 'jabbar-electrician' ); ?>
+		</a>
 	</div>
-</div>
-<?php
-get_footer();
+</section>
+
+<?php get_footer(); ?>

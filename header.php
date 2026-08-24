@@ -1,109 +1,54 @@
 <?php
 /**
- * Header: doctype through <main> open tag, plus the emergency top bar,
- * sticky header, and the off-canvas mobile nav panel.
+ * The header for our theme: opens <html>, <head>, <body>, and outputs the
+ * emergency topbar + sticky site header + mobile nav drawer.
  *
- * @package Jabber_Theme
+ * @package Jabbar_Electrician
  */
-
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
-}
 ?>
-<!doctype html>
-<html <?php language_attributes(); ?>>
+<!DOCTYPE html>
+<html lang="<?php echo esc_attr( get_bloginfo( 'language' ) ? str_replace( '_', '-', get_bloginfo( 'language' ) ) : 'ar' ); ?>" dir="<?php echo is_rtl() ? 'rtl' : 'ltr'; ?>">
 <head>
-	<meta charset="<?php bloginfo( 'charset' ); ?>" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-	<meta name="theme-color" content="<?php echo esc_attr( jabber_opt( 'jabber_color_primary', '#0E1B2C' ) ); ?>" />
-	<?php wp_head(); ?>
+<meta charset="<?php bloginfo( 'charset' ); ?>">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
-<a href="#main-content" class="skip-link"><?php esc_html_e( 'تخطَّ إلى المحتوى الرئيسي', 'jabber-theme' ); ?></a>
+<a href="#main-content" class="skip-link"><?php esc_html_e( 'تخطَّ إلى المحتوى الرئيسي', 'jabbar-electrician' ); ?></a>
 
-<?php if ( jabber_opt( 'jabber_show_topbar', true ) ) : ?>
-<div class="topbar" role="note" aria-label="<?php esc_attr_e( 'خدمة طوارئ كهربائية', 'jabber-theme' ); ?>">
-	<div class="container">
-		<?php jabber_icon( 'bolt' ); ?>
-		<span><?php echo esc_html( jabber_opt( 'jabber_topbar_text' ) ); ?> <strong><?php echo esc_html( jabber_opt( 'jabber_business_name', get_bloginfo( 'name' ) ) ); ?></strong> —</span>
-		<a href="<?php jabber_tel_href(); ?>" dir="ltr"><?php echo esc_html( jabber_phone_display() ); ?></a>
-	</div>
-</div>
-<?php endif; ?>
+<?php get_template_part( 'template-parts/header/topbar' ); ?>
 
 <header class="site-header" id="siteHeader">
 	<div class="container header-inner">
-		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="logo" aria-label="<?php echo esc_attr( jabber_opt( 'jabber_business_name', get_bloginfo( 'name' ) ) . ' - ' . __( 'الصفحة الرئيسية', 'jabber-theme' ) ); ?>">
+		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="logo" aria-label="<?php echo esc_attr( jabbar_business_name() . ' - ' . __( 'الصفحة الرئيسية', 'jabbar-electrician' ) ); ?>">
 			<?php if ( has_custom_logo() ) : ?>
-				<?php the_custom_logo(); ?>
+				<span class="logo-mark logo-mark--custom"><?php the_custom_logo(); ?></span>
 			<?php else : ?>
-				<span class="logo-mark"><?php jabber_icon( 'bolt' ); ?></span>
-				<span><?php echo esc_html( jabber_opt( 'jabber_business_name', get_bloginfo( 'name' ) ) ); ?><small><?php echo esc_html( jabber_opt( 'jabber_business_tagline' ) ); ?></small></span>
+				<span class="logo-mark">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 11-14h-7l1-6z"/></svg>
+				</span>
 			<?php endif; ?>
+			<span><?php echo esc_html( jabbar_business_name() ); ?><small><?php echo esc_html( jabbar_business_tagline() ); ?></small></span>
 		</a>
 
-		<nav class="main-nav" aria-label="<?php esc_attr_e( 'التنقل الرئيسي', 'jabber-theme' ); ?>">
-			<?php
-			if ( has_nav_menu( 'primary' ) ) {
-				wp_nav_menu(
-					array(
-						'theme_location' => 'primary',
-						'container'      => false,
-						'items_wrap'     => '<ul class="main-nav-list">%3$s</ul>',
-						'link_before'    => '<span class="nav-link">',
-						'link_after'     => '</span>',
-					)
-				);
-			} else {
-				jabber_default_anchor_menu();
-			}
-			?>
+		<nav class="main-nav" aria-label="<?php esc_attr_e( 'التنقل الرئيسي', 'jabbar-electrician' ); ?>">
+			<?php jabbar_nav_menu( 'primary', '', 'jabbar_primary_menu_fallback' ); ?>
 		</nav>
 
 		<div class="header-actions">
-			<a href="<?php jabber_tel_href(); ?>" class="phone-pill">
-				<?php jabber_icon( 'phone' ); ?>
-				<span class="pill-text" dir="ltr"><?php echo esc_html( jabber_phone_display() ); ?></span>
+			<a href="tel:<?php echo esc_attr( jabbar_phone_raw() ); ?>" class="phone-pill" aria-label="<?php echo esc_attr( __( 'اتصل بنا على الرقم', 'jabbar-electrician' ) . ' ' . jabbar_phone_display() ); ?>">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+				<span class="pill-text" dir="ltr"><?php echo esc_html( jabbar_phone_display() ); ?></span>
 			</a>
-			<button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="<?php esc_attr_e( 'فتح قائمة التنقل', 'jabber-theme' ); ?>">
-				<?php jabber_icon( 'menu' ); ?>
+			<button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="<?php esc_attr_e( 'فتح قائمة التنقل', 'jabbar-electrician' ); ?>">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
 			</button>
 		</div>
 	</div>
 </header>
 
-<div class="mobile-nav-backdrop" id="mobileBackdrop"></div>
-<nav class="mobile-nav" id="mobileNav" aria-label="<?php esc_attr_e( 'قائمة التنقل للجوال', 'jabber-theme' ); ?>">
-	<div class="mobile-nav-head">
-		<span class="logo">
-			<span class="logo-mark"><?php jabber_icon( 'bolt' ); ?></span>
-			<?php echo esc_html( jabber_opt( 'jabber_business_name', get_bloginfo( 'name' ) ) ); ?>
-		</span>
-		<button class="modal-close" id="navClose" aria-label="<?php esc_attr_e( 'إغلاق القائمة', 'jabber-theme' ); ?>">
-			<?php jabber_icon( 'close' ); ?>
-		</button>
-	</div>
-	<?php
-	if ( has_nav_menu( 'primary' ) ) {
-		wp_nav_menu(
-			array(
-				'theme_location' => 'primary',
-				'container'      => false,
-				'items_wrap'     => '<ul>%3$s</ul>',
-				'link_before'    => '<span class="nav-link">',
-				'link_after'     => '</span>',
-			)
-		);
-	} else {
-		jabber_default_anchor_menu();
-	}
-	?>
-	<a href="<?php jabber_tel_href(); ?>" class="btn btn-primary btn-block">
-		<?php jabber_icon( 'phone' ); ?>
-		<?php echo esc_html( jabber_opt( 'jabber_hero_cta_primary', __( 'اتصل الآن', 'jabber-theme' ) ) ); ?>
-	</a>
-</nav>
+<?php get_template_part( 'template-parts/header/mobile-nav' ); ?>
 
 <main id="main-content">

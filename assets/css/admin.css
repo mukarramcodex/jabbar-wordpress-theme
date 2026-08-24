@@ -1,7 +1,0 @@
-/**
- * Minimal admin-area styling for this theme's own meta boxes and Customizer
- * panel readability. Does not redesign wp-admin generally.
- */
-#jabber_service_details .inside p { margin-bottom: 12px; }
-#jabber_service_details label { display: block; margin-bottom: 4px; }
-.customize-control-description { line-height: 1.6; }

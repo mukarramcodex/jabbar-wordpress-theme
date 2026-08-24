@@ -1,0 +1,22 @@
+/**
+ * Minimal admin-area styling — kept intentionally small. The theme does not
+ * try to redesign wp-admin; it only clarifies its own meta boxes and the
+ * Customizer panel so business owners aren't confused by dense forms.
+ */
+
+/* Service / Testimonial meta boxes */
+#jabbar_service_details .inside p,
+#jabbar_testimonial_details .inside p {
+	margin-bottom: 12px;
+}
+
+#jabbar_service_details label,
+#jabbar_testimonial_details label {
+	display: block;
+	margin-bottom: 4px;
+}
+
+/* Customizer panel description readability (RTL-friendly) */
+.customize-control-description {
+	line-height: 1.6;
+}

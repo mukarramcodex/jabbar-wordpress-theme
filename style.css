@@ -1,0 +1,20 @@
+/*
+Theme Name: Jabbar Saback Kahrabai
+Theme URI: https://example.com/jabbar-theme
+Author: Jabbar Electrical & Plumbing
+Author URI: https://example.com
+Description: Production-ready, RTL-first, dashboard-customizable WordPress theme for جبار سباك كهربائي — a local electrical & plumbing services business in Saudi Arabia. Mobile-first, SEO-optimized, accessible, and conversion-focused.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.6
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: jabbar-theme
+Tags: rtl-language-support, custom-colors, custom-logo, custom-menu, featured-images, translation-ready, theme-options, accessibility-ready
+
+This is the required WordPress stylesheet header file.
+All actual styling lives in assets/css/style.css and is enqueued via inc/enqueue.php,
+so the Customizer (colors, typography, spacing) can override design tokens without
+touching this file.
+*/

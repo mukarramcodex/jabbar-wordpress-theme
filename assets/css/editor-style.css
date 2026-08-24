@@ -1,0 +1,26 @@
+/**
+ * Editor styles — mirrors front-end typography/colors so the block editor
+ * preview matches what visitors will actually see (WYSIWYG accuracy).
+ */
+body {
+	font-family: 'Cairo', system-ui, sans-serif;
+	color: #16232E;
+}
+
+.editor-styles-wrapper h1,
+.editor-styles-wrapper h2,
+.editor-styles-wrapper h3,
+.editor-styles-wrapper h4 {
+	font-family: 'Cairo', system-ui, sans-serif;
+	color: #0B2D4D;
+	font-weight: 700;
+}
+
+.editor-styles-wrapper a {
+	color: #1261A0;
+}
+
+.editor-styles-wrapper .wp-block-button__link {
+	background: #0B2D4D;
+	border-radius: 12px;
+}

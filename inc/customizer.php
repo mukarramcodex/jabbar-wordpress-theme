@@ -246,17 +246,101 @@ function jabbar_customize_register( $wp_customize ) {
 	$wp_customize->add_section( 'jabbar_home_sections', array( 'title' => __( 'الرئيسية - إظهار/إخفاء الأقسام', 'jabbar-theme' ), 'panel' => 'jabbar_theme_options' ) );
 
 	$toggle_sections = array(
-		'jabbar_show_usps'       => __( 'قسم مميزات الخدمة', 'jabbar-theme' ),
-		'jabbar_show_categories' => __( 'قسم تصنيفات الخدمات', 'jabbar-theme' ),
-		'jabbar_show_emergency'  => __( 'بانر الطوارئ', 'jabbar-theme' ),
+		'jabbar_show_about'        => __( 'قسم من نحن', 'jabbar-theme' ),
+		'jabbar_show_usps'         => __( 'قسم مميزات الخدمة', 'jabbar-theme' ),
+		'jabbar_show_categories'   => __( 'قسم تصنيفات الخدمات', 'jabbar-theme' ),
+		'jabbar_show_process'      => __( 'قسم آلية العمل', 'jabbar-theme' ),
+		'jabbar_show_gallery'      => __( 'قسم معرض أعمالنا', 'jabbar-theme' ),
+		'jabbar_show_emergency'    => __( 'بانر الطوارئ', 'jabbar-theme' ),
 		'jabbar_show_testimonials' => __( 'قسم آراء العملاء', 'jabbar-theme' ),
-		'jabbar_show_faq'        => __( 'قسم الأسئلة الشائعة', 'jabbar-theme' ),
-		'jabbar_show_cta'        => __( 'قسم الدعوة النهائية لاتخاذ إجراء', 'jabbar-theme' ),
+		'jabbar_show_faq'          => __( 'قسم الأسئلة الشائعة', 'jabbar-theme' ),
+		'jabbar_show_booking'      => __( 'قسم احجز الآن', 'jabbar-theme' ),
+		'jabbar_show_cta'          => __( 'قسم الدعوة النهائية لاتخاذ إجراء', 'jabbar-theme' ),
 	);
 	foreach ( $toggle_sections as $id => $label ) {
 		$wp_customize->add_setting( $id, array( 'default' => true, 'sanitize_callback' => 'jabbar_sanitize_checkbox' ) );
 		$wp_customize->add_control( $id, array( 'label' => $label, 'section' => 'jabbar_home_sections', 'type' => 'checkbox' ) );
 	}
+
+	/* ---------------------------------------------------------------------
+	 * Homepage: About section content
+	 * ------------------------------------------------------------------ */
+	$wp_customize->add_section( 'jabbar_home_about', array( 'title' => __( 'الرئيسية - من نحن', 'jabbar-theme' ), 'panel' => 'jabbar_theme_options' ) );
+
+	$about_fields = array(
+		'jabbar_about_heading' => array( __( 'العنوان', 'jabbar-theme' ), 'text', __( 'من نحن', 'jabbar-theme' ) ),
+		'jabbar_about_text'    => array(
+			__( 'النص', 'jabbar-theme' ),
+			'textarea',
+			__( 'جبار سباك كهربائي فريق متخصص في أعمال الكهرباء والسباكة، نقدّم خدمات التمديدات والإصلاحات والصيانة والطوارئ لعملائنا من أصحاب المنازل والفلل والمحلات والمنشآت التجارية، مع التزام كامل بالجودة والسرعة في الاستجابة.', 'jabbar-theme' ),
+		),
+	);
+	foreach ( $about_fields as $id => $field ) {
+		list( $label, $type, $default ) = $field;
+		$wp_customize->add_setting( $id, array( 'default' => $default, 'sanitize_callback' => 'textarea' === $type ? 'sanitize_textarea_field' : 'sanitize_text_field' ) );
+		$wp_customize->add_control( $id, array( 'label' => $label, 'section' => 'jabbar_home_about', 'type' => $type ) );
+	}
+
+	$wp_customize->add_setting( 'jabbar_about_image', array( 'default' => '', 'sanitize_callback' => 'absint' ) );
+	$wp_customize->add_control(
+		new WP_Customize_Media_Control(
+			$wp_customize,
+			'jabbar_about_image',
+			array( 'label' => __( 'صورة قسم من نحن', 'jabbar-theme' ), 'section' => 'jabbar_home_about', 'mime_type' => 'image' )
+		)
+	);
+
+	/* ---------------------------------------------------------------------
+	 * Homepage: "How We Work" process steps (fixed 4 steps, fully editable)
+	 * ------------------------------------------------------------------ */
+	$wp_customize->add_section( 'jabbar_home_process', array( 'title' => __( 'الرئيسية - آلية العمل', 'jabbar-theme' ), 'panel' => 'jabbar_theme_options' ) );
+
+	$wp_customize->add_setting( 'jabbar_process_heading', array( 'default' => __( 'كيف نعمل', 'jabbar-theme' ), 'sanitize_callback' => 'sanitize_text_field' ) );
+	$wp_customize->add_control( 'jabbar_process_heading', array( 'label' => __( 'عنوان القسم', 'jabbar-theme' ), 'section' => 'jabbar_home_process', 'type' => 'text' ) );
+
+	$default_steps = array(
+		1 => array( __( 'اتصل بنا', 'jabbar-theme' ), __( 'اتصل أو راسلنا عبر واتساب واشرح المشكلة بسرعة.', 'jabbar-theme' ) ),
+		2 => array( __( 'تشخيص المشكلة', 'jabbar-theme' ), __( 'فريقنا يقيّم الحالة ويحدد الحل والتكلفة المناسبة.', 'jabbar-theme' ) ),
+		3 => array( __( 'التنفيذ', 'jabbar-theme' ), __( 'ننجز العمل باحترافية وبأدوات مناسبة لنوع الخدمة.', 'jabbar-theme' ) ),
+		4 => array( __( 'الفحص والتسليم', 'jabbar-theme' ), __( 'نتأكد من سلامة العمل قبل التسليم النهائي.', 'jabbar-theme' ) ),
+	);
+
+	foreach ( $default_steps as $i => $step ) {
+		list( $title_default, $text_default ) = $step;
+
+		$wp_customize->add_setting( "jabbar_process_step{$i}_title", array( 'default' => $title_default, 'sanitize_callback' => 'sanitize_text_field' ) );
+		$wp_customize->add_control(
+			"jabbar_process_step{$i}_title",
+			array(
+				/* translators: %d: step number */
+				'label'   => sprintf( __( 'عنوان الخطوة %d', 'jabbar-theme' ), $i ),
+				'section' => 'jabbar_home_process',
+				'type'    => 'text',
+			)
+		);
+
+		$wp_customize->add_setting( "jabbar_process_step{$i}_text", array( 'default' => $text_default, 'sanitize_callback' => 'sanitize_textarea_field' ) );
+		$wp_customize->add_control(
+			"jabbar_process_step{$i}_text",
+			array(
+				/* translators: %d: step number */
+				'label'   => sprintf( __( 'وصف الخطوة %d', 'jabbar-theme' ), $i ),
+				'section' => 'jabbar_home_process',
+				'type'    => 'textarea',
+			)
+		);
+	}
+
+	/* ---------------------------------------------------------------------
+	 * Homepage: Book Now section
+	 * ------------------------------------------------------------------ */
+	$wp_customize->add_section( 'jabbar_home_booking', array( 'title' => __( 'الرئيسية - احجز الآن', 'jabbar-theme' ), 'panel' => 'jabbar_theme_options' ) );
+
+	$wp_customize->add_setting( 'jabbar_booking_heading', array( 'default' => __( 'احجز موعدك الآن', 'jabbar-theme' ), 'sanitize_callback' => 'sanitize_text_field' ) );
+	$wp_customize->add_control( 'jabbar_booking_heading', array( 'label' => __( 'العنوان', 'jabbar-theme' ), 'section' => 'jabbar_home_booking', 'type' => 'text' ) );
+
+	$wp_customize->add_setting( 'jabbar_booking_text', array( 'default' => __( 'عبّئ النموذج وسيتواصل معك فريقنا لتأكيد الموعد المناسب.', 'jabbar-theme' ), 'sanitize_callback' => 'sanitize_text_field' ) );
+	$wp_customize->add_control( 'jabbar_booking_text', array( 'label' => __( 'النص التعريفي', 'jabbar-theme' ), 'section' => 'jabbar_home_booking', 'type' => 'text' ) );
 
 	/* ---------------------------------------------------------------------
 	 * Homepage: Emergency banner content

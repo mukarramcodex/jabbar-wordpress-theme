@@ -33,18 +33,29 @@ Saudi Arabia.
      assign it to a service category, fill in the "تفاصيل الخدمة" box
      (short description, color group, emergency flag).
    - Testimonials ("آراء العملاء"): only real customer reviews. The
-     homepage testimonials section stays hidden until at least one exists.
+     homepage testimonials/reviews section stays hidden until at least one exists.
    - FAQs ("الأسئلة الشائعة"): question = title, answer = content editor.
-     Powers both the homepage FAQ preview and the dedicated FAQ page
-     template, plus FAQPage schema.
-6. Create the following Pages and assign their templates from the Page
+     Powers both the homepage FAQ/questions preview and the dedicated FAQ
+     page template, plus FAQPage schema.
+   - Our Work ("أعمالنا"): add a featured image (and optional caption) per
+     entry. The homepage gallery section stays hidden until at least one
+     project has a featured image set.
+6. Homepage sections, in order: Hero, About (من نحن), Services (تصنيفات
+   الخدمات), Features (مميزاتنا), How We Work (كيف نعمل — 4 editable steps),
+   Our Work Gallery, Emergency banner, Reviews (آراء العملاء), Questions
+   (الأسئلة الشائعة), Book Now (احجز الآن — booking form with service +
+   preferred date), and a closing CTA. Every one of these can be
+   individually shown/hidden from Appearance → Customize → الرئيسية -
+   إظهار/إخفاء الأقسام, and the About/Process/Booking text is editable in
+   their own Customizer sections.
+7. Create the following Pages and assign their templates from the Page
    Attributes box:
    - "اتصل بنا" → Template: "صفحة اتصل بنا"
    - "الأسئلة الشائعة" → Template: "صفحة الأسئلة الشائعة"
    - "من نحن", "سياسة الخصوصية", "الشروط والأحكام" → Default template
-7. Set Settings → Reading → homepage to a static page is NOT required —
+8. Set Settings → Reading → homepage to a static page is NOT required —
    front-page.php is used automatically as the homepage template.
-8. Upload a logo under Appearance → Customize → الهوية.
+9. Upload a logo under Appearance → Customize → الهوية.
 
 == Notes on this build ==
 
@@ -64,6 +75,13 @@ Saudi Arabia.
   (assets/images/icons/), no external icon library dependency.
 
 == Changelog ==
+
+= 1.1.0 =
+* Added About, How We Work (process steps), Our Work Gallery, and Book Now
+  homepage sections, all Customizer-editable and independently toggleable.
+* Added "project" CPT to power the gallery.
+* Opened up homepage vertical spacing and hero height so the layout reads
+  as a full, substantial homepage rather than a compressed single-screen view.
 
 = 1.0.0 =
 * Initial release.

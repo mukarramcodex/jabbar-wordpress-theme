@@ -49,3 +49,22 @@ function jabbar_verify_contact_nonce() {
 	}
 	return (bool) wp_verify_nonce( sanitize_key( wp_unslash( $_POST[ JABBAR_CONTACT_NONCE_NAME ] ) ), JABBAR_CONTACT_NONCE_ACTION );
 }
+
+/**
+ * Same pattern as the contact form, for the homepage booking form
+ * (template-parts/components/booking-form.php).
+ */
+define( 'JABBAR_BOOKING_NONCE_ACTION', 'jabbar_booking_form' );
+define( 'JABBAR_BOOKING_NONCE_NAME', 'jabbar_booking_nonce' );
+
+/**
+ * Verify the booking form nonce.
+ *
+ * @return bool
+ */
+function jabbar_verify_booking_nonce() {
+	if ( ! isset( $_POST[ JABBAR_BOOKING_NONCE_NAME ] ) ) {
+		return false;
+	}
+	return (bool) wp_verify_nonce( sanitize_key( wp_unslash( $_POST[ JABBAR_BOOKING_NONCE_NAME ] ) ), JABBAR_BOOKING_NONCE_ACTION );
+}

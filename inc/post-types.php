@@ -145,6 +145,38 @@ function jabbar_register_faq_cpt() {
 add_action( 'init', 'jabbar_register_faq_cpt' );
 
 /**
+ * Register a lightweight "project" CPT for the "Our Work" gallery section.
+ * Title = short project label, thumbnail = the showcased photo, editor = optional
+ * caption/detail. Renders nothing on the front end until the admin adds real photos.
+ */
+function jabbar_register_project_cpt() {
+	$labels = array(
+		'name'          => __( 'أعمالنا (المعرض)', 'jabbar-theme' ),
+		'singular_name' => __( 'عمل', 'jabbar-theme' ),
+		'add_new_item'  => __( 'إضافة عمل جديد', 'jabbar-theme' ),
+		'edit_item'     => __( 'تعديل العمل', 'jabbar-theme' ),
+		'all_items'     => __( 'جميع الأعمال', 'jabbar-theme' ),
+		'menu_name'     => __( 'أعمالنا', 'jabbar-theme' ),
+		'featured_image' => __( 'صورة العمل', 'jabbar-theme' ),
+	);
+
+	register_post_type(
+		'project',
+		array(
+			'labels'       => $labels,
+			'public'       => false,
+			'show_ui'      => true,
+			'show_in_menu' => true,
+			'show_in_rest' => true,
+			'menu_icon'    => 'dashicons-format-gallery',
+			'supports'     => array( 'title', 'editor', 'thumbnail', 'page-attributes' ),
+			'taxonomies'   => array( 'service_category' ),
+		)
+	);
+}
+add_action( 'init', 'jabbar_register_project_cpt' );
+
+/**
  * Seed the 6 core service categories on theme activation, without creating
  * duplicates on re-activation and without inventing content beyond what was
  * explicitly specified in the project brief.
